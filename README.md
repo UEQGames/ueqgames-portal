@@ -1,5 +1,7 @@
 # UEQGames
 
+https://ueqgames.github.io/ueqgames-portal/
+
 ### Detonados Interativos & Traduções PT-BR
 
 A UEQGames reúne projetos independentes para quem gosta de explorar cada detalhe de um jogo e viver suas histórias em português brasileiro. Aqui, você encontra guias interativos para acompanhar suas campanhas e traduções que aproximam diálogos, escolhas e descobertas.
