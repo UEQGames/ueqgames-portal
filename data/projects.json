@@ -1,0 +1,200 @@
+[
+  {
+    "id": "dos1",
+    "title": "Divinity: Original Sin",
+    "edition": "Enhanced Edition",
+    "category": "detonado",
+    "status": "DISPONÍVEL",
+    "theme": "theme-dos1",
+    "order": 1,
+    "launch": false,
+    "hook": "Sua jornada. Suas escolhas. Um guia ao seu lado.",
+    "short": "Organize a campanha, acompanhe objetivos e retome a aventura com seu progresso salvo. Um detonado interativo em português para explorar Rivellon com mais clareza.",
+    "description": [
+      "Um guia de campanha para Divinity: Original Sin — Enhanced Edition, com rotas e objetivos organizados para acompanhar o ritmo da sua aventura.",
+      "Consulte conquistas, builds, mapas e referências. O Modo Rota, a busca e os painéis de acompanhamento ajudam a encontrar o próximo passo; o progresso fica salvo no navegador e pode ser exportado e importado."
+    ],
+    "features": [
+      "Rotas e objetivos de campanha",
+      "Conquistas, builds e mapas",
+      "Modo Rota e busca",
+      "Progresso local com exportação e importação"
+    ],
+    "app": "https://ueqgames.github.io/divinity-original-sin-ee-detonado-ptbr/",
+    "repository": "https://github.com/UEQGames/divinity-original-sin-ee-detonado-ptbr",
+    "download": null,
+    "version": null,
+    "compatibility": "Guia para Enhanced Edition, em PT-BR. O progresso do guia é armazenado localmente no navegador, separado dos saves do jogo.",
+    "installation": [
+      "Abra o detonado pelo botão desta página.",
+      "Use a busca e as rotas para acompanhar a campanha.",
+      "Exporte seu progresso antes de trocar de navegador ou limpar os dados locais."
+    ],
+    "limitations": "As instruções para uso offline e a distribuição atual estão no repositório do detonado.",
+    "source": "https://github.com/UEQGames/divinity-original-sin-ee-detonado-ptbr/blob/main/README.md",
+    "image": "art/dos1-poster.webp",
+    "background": "art/dos1-scene-1600.webp",
+    "color": "#d5b16c",
+    "mobileBackground": "art/dos1-scene-800.webp",
+    "website": null
+  },
+  {
+    "id": "dos2",
+    "title": "Divinity: Original Sin 2",
+    "edition": "Definitive Edition",
+    "category": "detonado",
+    "status": "DISPONÍVEL",
+    "theme": "theme-dos2",
+    "order": 2,
+    "launch": false,
+    "hook": "Grandes decisões pedem um companheiro de campanha.",
+    "short": "Acompanhe etapas, conquistas e estratégias sem perder o fio da aventura. Um guia interativo em PT-BR com rotas, builds, mapas e progresso salvo.",
+    "description": [
+      "Um companheiro de campanha para Divinity: Original Sin 2 — Definitive Edition. A documentação atual reúne 192 etapas e 97 conquistas, além de rotas, builds e mapas.",
+      "A navegação por objetivos, o Modo Rota e a busca ajudam a consultar o guia enquanto você joga. O acompanhamento é salvo no navegador e pode ser exportado ou importado, com acesso online e opção offline pela release do projeto."
+    ],
+    "features": [
+      "192 etapas e 97 conquistas documentadas",
+      "Objetivos, builds, rotas e mapas",
+      "Modo Rota e painéis de acompanhamento",
+      "Progresso local com exportação e importação"
+    ],
+    "app": "https://ueqgames.github.io/divinity-original-sin-2-detonado-ptbr/",
+    "repository": "https://github.com/UEQGames/divinity-original-sin-2-detonado-ptbr",
+    "download": null,
+    "version": null,
+    "compatibility": "Guia para Definitive Edition, em PT-BR. O progresso do guia é independente dos saves do jogo.",
+    "installation": [
+      "Abra o detonado online.",
+      "Selecione a etapa da campanha e acompanhe seus objetivos.",
+      "Use exportação e importação para conservar o progresso do guia em outro navegador."
+    ],
+    "limitations": "O ZIP para uso offline e suas instruções são mantidos nas releases do detonado.",
+    "source": "https://github.com/UEQGames/divinity-original-sin-2-detonado-ptbr/blob/main/README.md",
+    "image": "art/dos2-poster.webp",
+    "background": "art/dos2-scene-1600.webp",
+    "color": "#f3b189",
+    "mobileBackground": "art/dos2-scene-800.webp",
+    "website": null
+  },
+  {
+    "id": "subverse",
+    "title": "Subverse",
+    "edition": "Tradução PT-BR",
+    "category": "traducao",
+    "status": "FINAL",
+    "theme": "theme-subverse",
+    "order": 3,
+    "launch": false,
+    "hook": "Uma galáxia de histórias, agora mais perto de você.",
+    "short": "Tradução independente para acompanhar diálogos, missões e interfaces em português brasileiro, preservando a personalidade e o tom original do jogo.",
+    "description": [
+      "A versão 2.1 FINAL reúne a tradução dos diálogos, missões, tutoriais, lore e de grande parte da interface, incluindo conteúdos de combate e das Devotion Quests.",
+      "A distribuição é feita por um pacote .pak na release oficial do projeto. A revisão preserva o humor, a linguagem e o conteúdo adulto do original, com limitações conhecidas documentadas para os resíduos que não foram alterados com segurança."
+    ],
+    "features": [
+      "Diálogos, missões, lore e tutoriais",
+      "Textos de combate e interfaces revisados",
+      "Instalação por arquivo .pak",
+      "Atualização sem reiniciar os saves"
+    ],
+    "app": null,
+    "repository": "https://github.com/UEQGames/traducao_ptbr_subverse",
+    "download": "https://github.com/UEQGames/traducao_ptbr_subverse/releases/download/v2.1.0/Subverse_PTBR_FINAL_v2.1.zip",
+    "release": "https://github.com/UEQGames/traducao_ptbr_subverse/releases/tag/v2.1.0",
+    "version": "2.1 FINAL",
+    "compatibility": "Windows. Criada e testada na edição GOG utilizada no desenvolvimento. A documentação não informa um número de build universal; atualizações do jogo podem exigir nova revisão.",
+    "installation": [
+      "Feche o jogo e remova os PAKs de versões anteriores da tradução.",
+      "Baixe e extraia o pacote da release.",
+      "Copie o .pak para Subverse/Content/Paks e inicie o jogo."
+    ],
+    "limitations": "Podem permanecer pequenos resíduos em inglês e ocorrer corte de falas excepcionalmente longas em caixas sem rolagem. Consulte a documentação antes de instalar.",
+    "source": "https://github.com/UEQGames/traducao_ptbr_subverse/blob/main/README.md",
+    "image": "art/subverse-poster.webp",
+    "background": "art/subverse-scene-1600.webp",
+    "color": "#8ae5ef",
+    "mobileBackground": "art/subverse-scene-800.webp",
+    "website": null
+  },
+  {
+    "id": "nadia",
+    "title": "Treasure of Nadia",
+    "edition": "Tradução PT-BR",
+    "category": "traducao",
+    "status": "DISPONÍVEL",
+    "theme": "theme-nadia",
+    "order": 4,
+    "launch": false,
+    "hook": "Explore os mistérios. Encontre cada palavra.",
+    "short": "Diálogos, escolhas e menus em português brasileiro, com instalação por patches delta, verificação de compatibilidade e backup dos arquivos afetados.",
+    "description": [
+      "A tradução PT-BR 1.0.0 reúne diálogos, escolhas, itens e grande parte dos menus e mensagens. O pacote contém somente os patches necessários para uma cópia legítima e compatível do jogo.",
+      "O instalador verifica hashes SHA-256 antes de aplicar os deltas, cria backup e valida o resultado. Builds diferentes ou arquivos alterados por outros mods podem ser bloqueados; a desinstalação permite restaurar os originais."
+    ],
+    "features": [
+      "Diálogos, escolhas, itens e interface",
+      "Verificação SHA-256 de compatibilidade",
+      "Backup e rollback em caso de falha",
+      "Desinstalação sem alterar saves"
+    ],
+    "app": null,
+    "repository": "https://github.com/UEQGames/traducao_ptbr_treasure_of_nadia",
+    "download": "https://github.com/UEQGames/traducao_ptbr_treasure_of_nadia/releases/download/v1.0.0/Treasure_of_Nadia_PTBR_v1.0.0.zip",
+    "release": "https://github.com/UEQGames/traducao_ptbr_treasure_of_nadia/releases/tag/v1.0.0",
+    "version": "1.0.0",
+    "compatibility": "Windows; RPG Maker MV 1.6.1 identificado na documentação. A compatibilidade depende dos hashes dos arquivos originais, não apenas do número da versão. Gerenciadores como Vortex não foram validados.",
+    "installation": [
+      "Feche o jogo e extraia todo o ZIP da release.",
+      "Execute 1_VERIFICAR_PTBR.cmd; prossiga somente se a verificação for aprovada.",
+      "Execute 2_INSTALAR_PTBR.cmd e informe a pasta que contém www/data/System.json."
+    ],
+    "limitations": "Créditos, marcas e alguns textos incorporados em imagens podem permanecer no idioma original. Instalações incompatíveis são bloqueadas pelo verificador.",
+    "source": "https://github.com/UEQGames/traducao_ptbr_treasure_of_nadia/blob/main/README.md",
+    "image": "art/nadia-poster.webp",
+    "background": "art/nadia-scene-1600.webp",
+    "color": "#f1cf88",
+    "mobileBackground": "art/nadia-scene-800.webp",
+    "website": null
+  },
+  {
+    "id": "genesis",
+    "title": "The Genesis Order",
+    "edition": "Tradução PT-BR",
+    "category": "traducao",
+    "status": "LANÇAMENTO",
+    "theme": "theme-genesis",
+    "order": 5,
+    "launch": true,
+    "hook": "Um novo mistério entra para a coleção UEQGames.",
+    "short": "Explore a história em português brasileiro: diálogos, escolhas, menus, mapas, tutoriais e perfis traduzidos, com instalação por patches delta, verificação de integridade e backup.",
+    "description": [
+      "A tradução PT-BR de The Genesis Order está concluída, testada e validada em jogo pelo autor. O trabalho reúne diálogos, escolhas, interface, menus, mapas e tutoriais, com atenção ao contexto e à consistência da narrativa.",
+      "O pacote d6929a46 inclui 39 imagens de perfis e atributos traduzidas, correspondentes a 13 personagens, e um manifesto de patches delta para 297 arquivos. A instalação no Windows confere os hashes SHA-256, cria backup e oferece restauração dos arquivos originais, sem incluir uma cópia do jogo."
+    ],
+    "features": [
+      "Diálogos, escolhas, menus, mapas e tutoriais",
+      "39 imagens de perfis e atributos traduzidas",
+      "Patches delta com verificação SHA-256 e backup",
+      "Restauração dos arquivos originais sem alterar saves"
+    ],
+    "app": null,
+    "repository": "https://github.com/UEQGames/traducao_ptbr_the_genesis_order",
+    "website": "https://ueqgames.github.io/traducao_ptbr_the_genesis_order/",
+    "download": "https://github.com/UEQGames/traducao_ptbr_the_genesis_order/releases/download/V1.0/The-Genesis-Order-PT-BR-RC-d6929a46.zip",
+    "release": "https://github.com/UEQGames/traducao_ptbr_the_genesis_order/releases/tag/V1.0",
+    "version": "d6929a46 · lançamento V1.0",
+    "compatibility": "Windows. Exige uma cópia legítima do jogo com os arquivos originais correspondentes aos hashes SHA-256 do manifesto. Builds diferentes ou arquivos já modificados podem ser recusados pelo instalador.",
+    "installation": [
+      "Feche The Genesis Order e extraia todo o ZIP da release para uma pasta separada.",
+      "Execute Instalar.cmd e selecione a pasta principal do jogo, que contém Game.exe e www. Não force a instalação se a verificação indicar incompatibilidade.",
+      "Após a conclusão, inicie o jogo. Preserve a pasta Backup-Traducao-PTBR-d6929a46; para desfazer a instalação, use Restaurar.cmd e selecione a mesma pasta do jogo."
+    ],
+    "limitations": "A compatibilidade é determinada pelos arquivos originais, não apenas pelo número da versão do jogo. A restauração depende do backup criado pelo instalador. Consulte o README e as notas da release para os detalhes do pacote distribuído.",
+    "source": "https://github.com/UEQGames/traducao_ptbr_the_genesis_order/blob/main/README.md",
+    "image": "art/genesis-poster.webp",
+    "background": "art/genesis-scene-1600.webp",
+    "color": "#c7b6ef",
+    "mobileBackground": "art/genesis-scene-800.webp"
+  }
+]

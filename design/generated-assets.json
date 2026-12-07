@@ -1,0 +1,25 @@
+{
+  "method": "Built-in image_gen",
+  "assets": [
+    {
+      "id": "dos1",
+      "path": "design/sources/dos1-scene.png"
+    },
+    {
+      "id": "dos2",
+      "path": "design/sources/dos2-scene.png"
+    },
+    {
+      "id": "subverse",
+      "path": "design/sources/subverse-scene.png"
+    },
+    {
+      "id": "nadia",
+      "path": "design/sources/nadia-scene.png"
+    },
+    {
+      "id": "genesis",
+      "path": "design/sources/genesis-scene.png"
+    }
+  ]
+}

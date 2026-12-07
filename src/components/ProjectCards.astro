@@ -1,0 +1,6 @@
+---
+import {projects,category,projectRoute,type Project} from '../content/portal';
+import ProjectArt from './ProjectArt.astro';
+const {items=projects}=Astro.props as {items?:Project[]};
+---
+<div class="book-grid project-grid">{items.map(p=><article class:list={['book-card',p.theme]}><a href={projectRoute(p)} aria-hidden="true" tabindex="-1"><ProjectArt project={p}/></a><div class="card-copy"><p class="eyebrow">{category(p)} {p.launch&&<span class="launch-label">LANÇAMENTO</span>}</p><h3><a href={projectRoute(p)}>{p.title}</a></h3><p class="edition-name">{p.edition}</p><p class="card-hook">{p.hook}</p><a class="text-link" href={projectRoute(p)}>Conhecer projeto</a></div></article>)}</div>

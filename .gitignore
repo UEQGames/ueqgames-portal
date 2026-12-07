@@ -1,0 +1,13 @@
+node_modules/
+.astro/
+.npm-cache/
+dist/
+.env
+.env.*
+reports/screenshots/
+reports/firefox-profile/
+reports/firefox-profile-bidi/
+.playwright-browsers/
+design/sources/
+*.zip
+*.pdf

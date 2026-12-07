@@ -1,0 +1,48 @@
+---
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/nunito-sans/latin-400.css';
+import '@fontsource/nunito-sans/latin-600.css';
+import '@fontsource/cinzel/latin-600.css';
+import '@fontsource/cinzel-decorative/latin-700.css';
+import '../styles/global.css';
+import '../styles/illustrated.css';
+import '../styles/readability.css';
+import '../styles/refinement.css';
+import '../styles/portal.css';
+import {projects,home,asset,projectRoute,siteTitle} from '../content/portal';
+import Icon from '../components/Icon.astro';
+const {title=siteTitle,description='Jogos sem barreiras. Aventuras sem limites. Detonados interativos e traduções PT-BR independentes da UEQGames.',project,noindex=false}=Astro.props;
+const theme=project?.theme || projects[0].theme;
+const absolute=(path:string)=>new URL(path,Astro.site).href;
+const canonical=absolute(noindex?home+'404.html':Astro.url.pathname);
+const image=absolute(asset(`social/${project?.id||'portal'}.jpg`));
+const website={'@type':'WebSite','@id':absolute(home)+'#website',name:siteTitle,url:absolute(home),inLanguage:'pt-BR'};
+const webpage={'@type':project?'WebPage':'CollectionPage','@id':canonical+'#page',name:title,url:canonical,description,inLanguage:'pt-BR',isPartOf:{'@id':website['@id']}};
+const nodes:any[]=[website,webpage];
+if(project) nodes.push({'@type':'CreativeWork','@id':canonical+'#project',name:project.title+' — '+project.edition,description:project.short,inLanguage:'pt-BR',url:canonical,...(project.repository?{sameAs:project.repository}:{}),mainEntityOfPage:{'@id':webpage['@id']}} ,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Início',item:absolute(home)},{'@type':'ListItem',position:2,name:project.title,item:canonical}]});
+---
+<!doctype html><html lang="pt-BR" data-theme={theme}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script is:inline>document.documentElement.classList.add('js');</script>
+<title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+{noindex&&<meta name="robots" content="noindex,follow"/>}
+<link rel="sitemap" type="application/xml" href={absolute(home+'sitemap-index.xml')}/>
+<link rel="icon" href={asset(`favicon-${project?.id||'dos1'}.svg`)} type="image/svg+xml"/>
+<meta name="theme-color" content={project?.color||projects[0].color}/>
+<meta property="og:type" content="website"/><meta property="og:locale" content="pt_BR"/><meta property="og:site_name" content="UEQGames"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={project?`${project.title} — projeto UEQGames`:'UEQGames — cinco universos, um portal'}/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/>
+<link rel="preload" as="image" type="image/webp" href={asset(project?.background||projects[0].background)} media="(min-width:701px)"/>
+<link rel="preload" as="image" type="image/webp" href={asset(project?.mobileBackground||projects[0].mobileBackground)} media="(max-width:700px)"/>
+{!noindex&&<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replace(/</g,'\\u003c')}/>}
+</head><body class={theme}>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+<div class="scenery" aria-hidden="true">{projects.map(p=><div class:list={['scene',`scene-${p.id}`]} style={`--scene-art:url('${asset(p.background)}');--scene-art-mobile:url('${asset(p.mobileBackground)}')`}></div>)}</div>
+<header class="site-header"><div class="header-inner"><a class="brand" href={home} aria-label="UEQGames — início"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 4 72 22v36L40 76 8 58V22Z" fill="#101823" stroke="currentColor" stroke-width="2"/><path d="M22 29v17q0 13 12 13t12-13V29m-4 24 17 13M54 25h9m-5-5v10" fill="none" stroke="currentColor" stroke-width="4"/></svg><span><strong>UEQGames</strong><small>Detonados & Traduções PT-BR</small></span></a><nav aria-label="Navegação principal"><a href={home} aria-current={!project&&!noindex?'page':undefined}><Icon name="home"/>Início</a><a href={home+'#detonados'}>Detonados</a><a href={home+'#traducoes'}>Traduções</a><a href={home+'#projetos'}>Projetos</a><a href="https://github.com/UEQGames" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<main id="main"><slot/></main>
+<footer class="site-footer"><div><a href={home}>UEQGames</a><p>Jogos sem barreiras. Aventuras sem limites.</p></div><small>Projetos independentes da comunidade. Sem afiliação ou endosso dos desenvolvedores e editoras. Jogos e marcas pertencem aos respectivos titulares. Artes do portal: composições gráficas originais.</small><div class="footer-links"><a href={home+'#projetos'}>Projetos</a><a href="https://github.com/UEQGames" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
+<script>
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if(!motion.matches&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('section-arrived');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.catalog-section,.author-strip,.project-section').forEach(el=>observer.observe(el));motion.addEventListener?.('change',e=>{if(e.matches)observer.disconnect()});}
+</script></body></html>

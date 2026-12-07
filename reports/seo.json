@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "pages": [
+    {
+      "url": "https://ueqgames.github.io/ueqgames-portal/",
+      "status": 200,
+      "title": "UEQGames — Detonados Interativos & Traduções PT-BR",
+      "canonical": "https://ueqgames.github.io/ueqgames-portal/"
+    },
+    {
+      "url": "https://ueqgames.github.io/ueqgames-portal/projetos/dos1/",
+      "status": 200,
+      "title": "Divinity: Original Sin — Enhanced Edition | UEQGames",
+      "canonical": "https://ueqgames.github.io/ueqgames-portal/projetos/dos1/"
+    },
+    {
+      "url": "https://ueqgames.github.io/ueqgames-portal/projetos/dos2/",
+      "status": 200,
+      "title": "Divinity: Original Sin 2 — Definitive Edition | UEQGames",
+      "canonical": "https://ueqgames.github.io/ueqgames-portal/projetos/dos2/"
+    },
+    {
+      "url": "https://ueqgames.github.io/ueqgames-portal/projetos/subverse/",
+      "status": 200,
+      "title": "Subverse — Tradução PT-BR | UEQGames",
+      "canonical": "https://ueqgames.github.io/ueqgames-portal/projetos/subverse/"
+    },
+    {
+      "url": "https://ueqgames.github.io/ueqgames-portal/projetos/nadia/",
+      "status": 200,
+      "title": "Treasure of Nadia — Tradução PT-BR | UEQGames",
+      "canonical": "https://ueqgames.github.io/ueqgames-portal/projetos/nadia/"
+    },
+    {
+      "url": "https://ueqgames.github.io/ueqgames-portal/projetos/genesis/",
+      "status": 200,
+      "title": "The Genesis Order — Tradução PT-BR | UEQGames",
+      "canonical": "https://ueqgames.github.io/ueqgames-portal/projetos/genesis/"
+    }
+  ],
+  "indexable": 6,
+  "checks": [
+    "HTTP 200",
+    "Canonical sem query",
+    "Títulos e descrições únicos",
+    "Hierarquia e lang",
+    "Dados estruturados sem números inventados",
+    "OG acessível",
+    "Sitemap e índice",
+    "404 real com noindex"
+  ]
+}

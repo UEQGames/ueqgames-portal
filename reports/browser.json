@@ -1,0 +1,158 @@
+{
+  "checks": [
+    "5 destaques, CTAs sincronizados e temas completos",
+    "320/390/768/1024/1440 px, fundo fixo e rodapé sem vazio",
+    "Teclado, toque, persistência na URL e ausência de autoplay",
+    "Movimento reduzido e conteúdo sem JavaScript",
+    "Cinco páginas úteis; Genesis sem link externo fictício",
+    "Sem erros de console nem recursos locais ausentes",
+    "Comparação com a Biblioteca opcional, não solicitada"
+  ],
+  "themes": [
+    {
+      "id": "dos1",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "dos2",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "subverse",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "nadia",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "genesis",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "id": "dos1",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "dos2",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "subverse",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "nadia",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "id": "genesis",
+      "width": 390,
+      "passed": true
+    }
+  ],
+  "routes": [
+    "dos1",
+    "dos2",
+    "subverse",
+    "nadia",
+    "genesis"
+  ],
+  "browsers": [
+    "Edge",
+    "Chrome",
+    "Firefox"
+  ],
+  "accessibility": [
+    {
+      "label": "dos1-1440",
+      "violations": []
+    },
+    {
+      "label": "dos2-1440",
+      "violations": []
+    },
+    {
+      "label": "subverse-1440",
+      "violations": []
+    },
+    {
+      "label": "nadia-1440",
+      "violations": []
+    },
+    {
+      "label": "genesis-1440",
+      "violations": []
+    },
+    {
+      "label": "dos1-390",
+      "violations": []
+    },
+    {
+      "label": "dos2-390",
+      "violations": []
+    },
+    {
+      "label": "subverse-390",
+      "violations": []
+    },
+    {
+      "label": "nadia-390",
+      "violations": []
+    },
+    {
+      "label": "genesis-390",
+      "violations": []
+    },
+    {
+      "label": "page-dos1-390",
+      "violations": []
+    },
+    {
+      "label": "page-dos1-1440",
+      "violations": []
+    },
+    {
+      "label": "page-dos2-390",
+      "violations": []
+    },
+    {
+      "label": "page-dos2-1440",
+      "violations": []
+    },
+    {
+      "label": "page-subverse-390",
+      "violations": []
+    },
+    {
+      "label": "page-subverse-1440",
+      "violations": []
+    },
+    {
+      "label": "page-nadia-390",
+      "violations": []
+    },
+    {
+      "label": "page-nadia-1440",
+      "violations": []
+    },
+    {
+      "label": "page-genesis-390",
+      "violations": []
+    },
+    {
+      "label": "page-genesis-1440",
+      "violations": []
+    }
+  ],
+  "status": "passed"
+}

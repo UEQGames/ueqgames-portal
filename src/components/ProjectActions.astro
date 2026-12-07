@@ -1,0 +1,11 @@
+---
+import {projectRoute,type Project} from '../content/portal';
+const {project,detail=false}=Astro.props as {project:Project;detail?:boolean};
+---
+<div class="hero-actions">
+  {project.app ? <a class="button primary" href={project.app} target="_blank" rel="noopener noreferrer">Abrir Detonado</a> : !detail ? <a class="button primary" href={project.website || projectRoute(project)} target={project.website?'_blank':undefined} rel={project.website?'noopener noreferrer':undefined}>Ver Tradução</a> : project.download ? <a class="button primary" href={project.download}>Baixar Tradução</a> : <span class="distribution-note">Distribuição: links oficiais ainda não informados.</span>}
+  {!detail && project.app && <a class="button secondary" href={projectRoute(project)}>Conhecer o guia</a>}
+  {project.repository && <a class="button secondary" href={project.repository} target="_blank" rel="noopener noreferrer">Ver no GitHub</a>}
+  {detail && project.website && <a class="button secondary" href={project.website} target="_blank" rel="noopener noreferrer">Site da tradução</a>}
+  {!detail && project.download && <a class="text-link" href={project.download}>Baixar Tradução</a>}
+</div>

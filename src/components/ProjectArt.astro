@@ -1,0 +1,5 @@
+---
+import {asset,type Project} from '../content/portal';
+const {project,hero=false,eager=false}=Astro.props as {project:Project;hero?:boolean;eager?:boolean};
+---
+<div class:list={['book-cover','project-art',{'hero-cover':hero}]}><img src={asset(project.image)} width="640" height="900" alt={`Arte gráfica original do portal para ${project.title}`} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" /></div>

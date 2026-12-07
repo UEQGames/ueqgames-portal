@@ -1,0 +1,60 @@
+---
+import {projects,category} from '../content/portal';
+import ProjectArt from './ProjectArt.astro';
+import ProjectActions from './ProjectActions.astro';
+import ProjectCards from './ProjectCards.astro';
+import Ornament from './Ornament.astro';
+---
+<section class="home-intro"><p class="eyebrow">Detonados Interativos & Traduções PT-BR</p><h1>Jogos sem barreiras.<br/><em>Aventuras sem limites.</em></h1><Ornament small/></section>
+<section class="featured section" aria-label="Projeto em destaque" data-carousel data-base={import.meta.env.BASE_URL}>
+<div class="carousel-topline"><span class="eyebrow">Escolha seu próximo universo</span><span class="carousel-count" aria-hidden="true"><span data-current>01</span> / {String(projects.length).padStart(2,'0')}</span></div>
+<div class="slides">{projects.map((p,i)=><article class:list={['slide',p.theme,{'is-active':i===0}]} data-slide={p.id} data-theme={p.theme} aria-label={p.title}>
+<div class="cover-stage"><div class="cover-halo" aria-hidden="true"></div><ProjectArt project={p} hero eager={i===0}/><div class="cover-plinth" aria-hidden="true"></div></div>
+<div class="hero-copy"><p class="eyebrow genre">{category(p)} {p.launch&&<span class="launch-label">LANÇAMENTO</span>}</p><h2>{p.title}</h2><p class="edition-name">{p.edition}</p><Ornament small/><p class="hero-hook">{p.hook}</p><p class="hero-short">{p.short}</p><ul class="hero-features">{p.features.slice(0,3).map(f=><li>{f}</li>)}</ul><ProjectActions project={p}/><p class="outbound-note">{p.category==='detonado'?'Acesso direto ao guia · Português brasileiro':'Projeto independente · Confira a compatibilidade antes de instalar'}</p></div>
+</article>)}</div>
+<div class="carousel-controls" hidden data-controls><button class="round-button" type="button" data-prev aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><div class="carousel-dots" role="group" aria-label="Escolher projeto">{projects.map((p,i)=><button type="button" data-dot={i} aria-label={p.title} aria-pressed={i===0}><span></span></button>)}</div><button class="round-button" type="button" data-next aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></div><p class="sr-only" role="status" aria-live="polite" data-announcement data-prefix="Em destaque: "></p>
+</section>
+<section class="catalog-section section" id="projetos"><div class="section-heading"><Ornament/><p class="eyebrow">Cinco projetos. Diferentes formas de jogar.</p><h2>Uma coleção de universos</h2><p>Explore aventuras complexas com guias interativos e descubra traduções desenvolvidas para a comunidade. Tudo reunido em um só lugar.</p></div><div id="detonados" class="catalog-group"><h2>Detonados interativos</h2><p class="group-intro">Da primeira decisão ao próximo objetivo: sua campanha acompanhada de perto.</p><ProjectCards items={projects.filter(p=>p.category==='detonado')}/></div><div id="traducoes" class="catalog-group"><h2>Traduções PT-BR</h2><p class="group-intro">Conheça os projetos, confira a compatibilidade e encontre a distribuição oficial.</p><ProjectCards items={projects.filter(p=>p.category==='traducao')}/></div></section>
+<section class="author-strip section"><div class="author-monogram" aria-hidden="true">U<span>Q</span></div><div><p class="eyebrow">Feito para quem joga</p><h2>O ponto de encontro da UEQGames</h2><p>Projetos independentes para a comunidade de jogadores. Guias que ajudam a explorar e traduções que aproximam histórias, com documentação e distribuição nos respectivos repositórios.</p></div><a class="button secondary" href="https://github.com/UEQGames" target="_blank" rel="noopener noreferrer">Conhecer a UEQGames</a></section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    let current = 0;
+    function show(index: number, announce = true) {
+      const focusInsideSlide = slides.some(slide => slide.contains(document.activeElement));
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; slide.inert = i !== current; slide.setAttribute('aria-hidden',String(i !== current)); slide.classList.toggle('is-active', i === current); });
+      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+      const slide = slides[current];
+      // Retain visited scenes for crossfades, without downloading all three on entry.
+      document.querySelector(`.scene-${slide.dataset.theme!.replace('theme-', '')}`)?.setAttribute('data-prepared', '');
+      if (focusInsideSlide) slide.querySelector<HTMLAnchorElement>('.hero-actions a')?.focus({ preventScroll: true });
+      document.documentElement.dataset.theme = slide.dataset.theme;
+      slides.forEach(s=>document.body.classList.remove(s.dataset.theme!));
+      document.body.classList.add(slide.dataset.theme!);
+      const count = carousel!.querySelector('[data-current]'); if (count) count.textContent = String(current + 1).padStart(2, '0');
+      const color = getComputedStyle(document.body).getPropertyValue("--accent").trim();
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+      const favicon=document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+      if(favicon) favicon.href=`${carousel!.dataset.base}assets/favicon-${slide.dataset.slide}.svg`;
+      if (announce) { const status = carousel!.querySelector<HTMLElement>('[data-announcement]'); if (status) status.textContent = status.dataset.prefix + slide.getAttribute('aria-label'); }
+      const url = new URL(location.href); url.searchParams.set('project', slide.dataset.slide!); history.replaceState(null, '', url);
+    }
+    carousel.classList.add('enhanced');
+    carousel.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+    const initial = new URL(location.href).searchParams.get('project');
+    show(Math.max(0, slides.findIndex(s => s.dataset.slide === initial)), false);
+    carousel.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    carousel.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    carousel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); show(current + (event.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    let startX = 0; let startY = 0;
+    carousel.addEventListener('touchstart', event => { startX = event.changedTouches[0].clientX; startY = event.changedTouches[0].clientY; }, { passive: true });
+    carousel.addEventListener('touchend', event => { const dx = event.changedTouches[0].clientX - startX; const dy = event.changedTouches[0].clientY - startY; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1)); }, { passive: true });
+  }
+</script>
